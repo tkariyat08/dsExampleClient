@@ -1,7 +1,18 @@
 ## Clent side function 
-library(sf)
-library(ggplot2)
-library(viridis)
+#' Plot a geographic heatmap
+#'
+#' @param x ...
+#' @param y ...
+#' @param type ...
+#' @param do.checks ...
+#' @param names_region ...
+#' @param shapefile ...
+#' @param datasources ...
+#' @importFrom grDevices colorRampPalette
+#' @export
+
+
+
 ds.geoheatmapPlot <- function(x=NULL, y=NULL, type='combine', do.checks=FALSE, 
                               names_region = "Liverpool", shapefile = NULL, 
                               datasources=NULL){
@@ -40,8 +51,6 @@ ds.geoheatmapPlot <- function(x=NULL, y=NULL, type='combine', do.checks=FALSE,
   stdnames <- names(datasources)
   
   # # variable names
-  # xnames <- extract(x)
-  # ynames <- extract(y)
    xvarname <- xnames$elements
    yvarname <- ynames$elements
   
@@ -200,7 +209,7 @@ ds.geoheatmapPlot <- function(x=NULL, y=NULL, type='combine', do.checks=FALSE,
   res <- dplyr::left_join(
     res_data, shape_sf, 
     by = "lsoa11cd") |> 
-    st_as_sf()
+    sf::st_as_sf()
 
   # Plotting
   
